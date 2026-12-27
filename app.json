@@ -1,0 +1,17 @@
+{
+  "manifestVersion": 1,
+  "appID": "cli_ab8efd11c0b85d0e",
+  "appType": "docs-addon",
+  "blockTypeID": "blk_6b04410c61808d01c71f8611",
+  "projectName": "drawio-diagram",
+  "contributes": {
+    "addPanel": {
+      "view": "index.html",
+      "initialHeight": 160,
+      "useHostLoading": true
+    },
+    "fullscreen": {
+      "view": "editor.html"
+    }
+  }
+}

@@ -1,0 +1,166 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  /* 由 Bridge.updateHeight 精确控制宿主高度，避免内部出现滚动条 */
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* ============ 正文块（index.html） ============ */
+.drawio-block {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+}
+
+.drawio-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 140px;
+  border: 1px dashed #bbbfc4;
+  border-radius: 8px;
+  background: #f5f6f7;
+  color: #646a73;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.drawio-empty:hover {
+  border-color: #3370ff;
+  color: #3370ff;
+}
+
+.drawio-empty .drawio-logo {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.drawio-empty .drawio-tip {
+  font-size: 13px;
+}
+
+.drawio-preview-wrap {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.drawio-preview-wrap:hover {
+  border-color: #3370ff;
+}
+
+.drawio-preview {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  background: #fff;
+}
+
+/* drawio viewer 实时渲染容器 */
+.drawio-viewer {
+  max-width: 100%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  /* 鼠标样式由 viewer 根据 lightbox 可用性自行设置（可点击放大查看） */
+}
+
+.drawio-viewer:hover {
+  border-color: #3370ff;
+}
+
+/* 隐藏 viewer 可能注入的工具栏（悬停浮现的灰条，无 class，仅有内联样式特征） */
+.drawio-viewer [class*='toolbar'],
+.drawio-viewer [class*='Toolbar'],
+.drawio-viewer > div[style*='position: absolute'][style*='background-color'] {
+  display: none !important;
+}
+
+.drawio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 4px 2px 0;
+  font-size: 12px;
+  color: #8f959e;
+}
+
+.drawio-bar .drawio-edit {
+  color: #3370ff;
+  user-select: none;
+}
+
+/* ============ 全屏编辑器（editor.html） ============ */
+.editor-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #1f2329;
+}
+
+.editor-tip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #bbbfc4;
+  background: #292d33;
+}
+
+.editor-actions {
+  display: inline-flex;
+  gap: 8px;
+  flex: none;
+}
+
+.editor-btn {
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #e8e9ea;
+  background: #3b4048;
+  border: 1px solid #4c515a;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.editor-btn:hover {
+  background: #474d57;
+  border-color: #3370ff;
+}
+
+.editor-frame-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.drawio-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #fff;
+}
+
+.editor-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #646a73;
+  font-size: 14px;
+  background: #fff;
+}
